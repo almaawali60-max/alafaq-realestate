@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>بوابة إدارة العروض للوكلاء | الآفاق العقارية</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b2340">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2340'/%3E%3Cpath d='M16 44L32 18L48 44H39L32 32L25 44H16Z' fill='%23c8102e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <div class="container admin-header-row">
+      <div>
+        <h1 class="admin-title">بوابة إدارة العروض — الآفاق العقارية</h1>
+        <p class="admin-sub">إضافة وتعديل العروض، فصل الملاحظات الداخلية للوكلاء، والنشر المباشر دون لمس كود الموقع.</p>
+      </div>
+      <div class="admin-toolbar-actions">
+        <button id="add-listing-btn" type="button" class="btn btn-crimson">+ إضافة عرض جديد</button>
+        <a href="index.html" class="btn btn-ghost-light">معاينة الموقع العام</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="dirty-banner" class="dirty-banner" role="alert">
+    <div class="container dirty-banner-inner">
+      <span>لديك تعديلات غير منشورة حالياً. يمكنك نشرها مباشرة إلى GitHub أو تنزيل ملف <code>listings.json</code>.</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a href="#publish-panel" class="btn btn-primary btn-sm">الانتقال إلى النشر</a>
+        <button id="banner-download-btn" type="button" class="btn btn-outline btn-sm">تنزيل JSON</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container admin-main">
+    <section class="kpi-grid" aria-label="ملخص إدارة العروض">
+      <div class="kpi-card">
+        <div class="kpi-label">إجمالي العروض</div>
+        <div id="kpi-total" class="kpi-value">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">منشور للعملاء</div>
+        <div id="kpi-published" class="kpi-value">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">متاحة حالياً</div>
+        <div id="kpi-available" class="kpi-value">—</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">تحت المعاينة</div>
+        <div id="kpi-review" class="kpi-value">—</div>
+      </div>
+      <div class="kpi-card warn">
+        <div class="kpi-label">تحتاج مراجعة بيانات</div>
+        <div id="kpi-warnings" class="kpi-value">—</div>
+      </div>
+    </section>
+
+    <section class="admin-controls" aria-label="تصفية وأدوات الجدول">
+      <div class="controls-top">
+        <div class="field-group">
+          <label for="admin-search" class="field-label">بحث سريع (كود، عنوان، منطقة، ملاحظة داخلية)</label>
+          <input id="admin-search" class="text-input" type="search" placeholder="ابحث هنا... مثال: ALF-004 أو سالم أو الحشية">
+        </div>
+        <div class="field-group">
+          <label for="admin-filter-status" class="field-label">الحالة</label>
+          <select id="admin-filter-status" class="select-input">
+            <option value="all">جميع الحالات</option>
+            <option value="متاحة">متاحة</option>
+            <option value="تحت المعاينة">تحت المعاينة</option>
+            <option value="محجوزة">محجوزة</option>
+            <option value="مباعة">مباعة</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="admin-filter-vis" class="field-label">الظهور في الموقع</label>
+          <select id="admin-filter-vis" class="select-input">
+            <option value="all">الكل</option>
+            <option value="published">منشور</option>
+            <option value="hidden">مخفي</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="admin-filter-quality" class="field-label">جودة البيانات</label>
+          <select id="admin-filter-quality" class="select-input">
+            <option value="all">الكل</option>
+            <option value="warnings">تحتاج مراجعة فقط</option>
+            <option value="notes">بها ملاحظات داخلية</option>
+          </select>
+        </div>
+        <button id="admin-reset-btn" type="button" class="btn btn-outline">إعادة ضبط</button>
+      </div>
+
+      <div class="controls-bottom">
+        <div id="admin-count" class="results-meta">جاري التحميل...</div>
+        <div class="export-actions">
+          <button id="download-json-btn" type="button" class="btn btn-outline btn-sm">تنزيل listings.json</button>
+          <button id="copy-json-btn" type="button" class="btn btn-outline btn-sm">نسخ JSON</button>
+          <button id="export-csv-btn" type="button" class="btn btn-outline btn-sm">تصدير Excel (CSV)</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            استيراد JSON
+            <input id="import-json-input" type="file" accept="application/json,.json" hidden>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-card" aria-label="جدول العروض">
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>الكود</th>
+              <th>العنوان والملاحظات الداخلية</th>
+              <th>الولاية / المرحلة</th>
+              <th>المساحة</th>
+              <th>السعر وسعر المتر</th>
+              <th>الحالة العامة</th>
+              <th>الظهور</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="admin-table-body">
+            <tr><td colspan="8">جاري تحميل العروض...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="publish-panel" class="publish-section" aria-labelledby="publish-heading">
+      <h2 id="publish-heading" class="section-title" style="font-size:1.3rem;">نشر التعديلات على الموقع المباشر</h2>
+      <p class="section-desc">الموقع يقرأ بياناته تلقائياً من ملف <code>data/listings.json</code>. اختر الطريقة الأنسب لك لتحديث الموقع:</p>
+
+      <div class="publish-grid">
+        <div class="publish-box">
+          <h3>1) النشر المباشر إلى GitHub Pages (بضغطة زر)</h3>
+          <p>أدخل رمز GitHub Personal Access Token (بصلاحية <code>Contents: Read & Write</code> لهذا المستودع). يُحفظ الرمز محلياً في متصفحك فقط ولا يُرسل لأي جهة غير GitHub.</p>
+
+          <div class="inline-fields">
+            <div class="field-group">
+              <label for="gh-owner" class="field-label">المالك (Owner)</label>
+              <input id="gh-owner" class="text-input" type="text" value="almaawali60-max" dir="ltr">
+            </div>
+            <div class="field-group">
+              <label for="gh-repo" class="field-label">المستودع (Repo)</label>
+              <input id="gh-repo" class="text-input" type="text" value="alafaq-realestate" dir="ltr">
+            </div>
+          </div>
+
+          <div class="inline-fields">
+            <div class="field-group">
+              <label for="gh-branch" class="field-label">الفرع (Branch)</label>
+              <input id="gh-branch" class="text-input" type="text" value="main" dir="ltr">
+            </div>
+            <div class="field-group">
+              <label for="gh-token" class="field-label">GitHub Token</label>
+              <input id="gh-token" class="text-input" type="password" placeholder="github_pat_..." dir="ltr" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="gh-commit-msg" class="field-label">وصف التحديث (Commit Message)</label>
+            <input id="gh-commit-msg" class="text-input" type="text" value="تحديث قائمة العروض عبر بوابة الوكلاء">
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button id="publish-github-btn" type="button" class="btn btn-whatsapp">نشر التعديلات الآن إلى GitHub</button>
+            <button id="clear-token-btn" type="button" class="btn btn-outline btn-sm">مسح الرمز المحفوظ</button>
+          </div>
+          <div id="publish-status" class="publish-status" role="status"></div>
+        </div>
+
+        <div class="publish-box">
+          <h3>2) التحديث اليدوي أو عبر الوكلاء الآليين</h3>
+          <p>إذا لم يكن لديك GitHub Token هنا، يمكنك تنزيل ملف <code>listings.json</code> المحدّث واستبداله في المستودع داخل مجلد <code>data/</code>، وسيحدّث GitHub Pages الموقع تلقائياً.</p>
+          <p>كما يمكن لأي وكيل ذكاء اصطناعي إدارة العروض مباشرة من سطر الأوامر عبر:</p>
+          <pre style="margin:0;padding:12px;border-radius:10px;background:#0b2340;color:#e2e8f0;font-size:0.8rem;overflow-x:auto;direction:ltr;text-align:left;">node scripts/manage.mjs add --title "..." --region "العامرات" --area 600 --price 12000
+node scripts/manage.mjs status ALF-004 "متاحة"
+node scripts/validate.mjs</pre>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="box-download-btn" type="button" class="btn btn-primary btn-sm">تنزيل data/listings.json</button>
+            <button id="run-validation-btn" type="button" class="btn btn-outline btn-sm">فحص جودة جميع العروض</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add/Edit Listing Modal -->
+  <div id="listing-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <h2 id="modal-title">إضافة عرض جديد</h2>
+        <button id="modal-close-btn" type="button" class="modal-close" aria-label="إغلاق">✕</button>
+      </div>
+
+      <form id="listing-form" class="modal-form">
+        <div id="form-errors" class="form-errors full-span" role="alert"></div>
+
+        <div class="field-group">
+          <label for="f-code" class="field-label">كود العرض *</label>
+          <input id="f-code" class="text-input" type="text" required dir="ltr" placeholder="ALF-037">
+        </div>
+
+        <div class="field-group">
+          <label for="f-type" class="field-label">نوع العقار *</label>
+          <select id="f-type" class="select-input">
+            <option value="أرض سكنية">أرض سكنية</option>
+            <option value="سكني تجاري">سكني تجاري</option>
+            <option value="شقة">شقة</option>
+            <option value="استراحة">استراحة</option>
+            <option value="فيلا">فيلا</option>
+            <option value="مبنى">مبنى</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+
+        <div class="field-group full-span">
+          <label for="f-title" class="field-label">عنوان العرض (يظهر للعملاء) *</label>
+          <input id="f-title" class="text-input" type="text" required placeholder="مثال: مدينة النهضة مربع 17 قطعة 1599">
+        </div>
+
+        <div class="field-group">
+          <label for="f-region" class="field-label">الولاية / المنطقة *</label>
+          <input id="f-region" class="text-input" type="text" list="regions-list" required placeholder="مثال: العامرات">
+          <datalist id="regions-list">
+            <option value="العامرات"></option>
+            <option value="السيب"></option>
+            <option value="بوشر"></option>
+            <option value="مطرح"></option>
+            <option value="بركاء"></option>
+            <option value="بدبد"></option>
+            <option value="السويق"></option>
+            <option value="صحار"></option>
+            <option value="نزوى"></option>
+            <option value="أخرى"></option>
+          </datalist>
+        </div>
+
+        <div class="field-group">
+          <label for="f-subarea" class="field-label">المرحلة / المربع</label>
+          <input id="f-subarea" class="text-input" type="text" placeholder="مثال: الحشية الثالثة">
+        </div>
+
+        <div class="field-group">
+          <label for="f-plot" class="field-label">رقم القطعة (اختياري)</label>
+          <input id="f-plot" class="text-input" type="text" dir="ltr" placeholder="مثال: 1767">
+        </div>
+
+        <div class="field-group">
+          <label for="f-status" class="field-label">الحالة العامة للعملاء *</label>
+          <select id="f-status" class="select-input">
+            <option value="متاحة">متاحة</option>
+            <option value="تحت المعاينة">تحت المعاينة</option>
+            <option value="محجوزة">محجوزة</option>
+            <option value="مباعة">مباعة</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="f-area" class="field-label">المساحة (متر مربع)</label>
+          <input id="f-area" class="text-input" type="number" min="1" step="1" dir="ltr" placeholder="600">
+        </div>
+
+        <div class="field-group">
+          <label for="f-price" class="field-label">السعر الإجمالي (ر.ع) *</label>
+          <input id="f-price" class="text-input" type="number" min="1" step="1" required dir="ltr" placeholder="8500">
+        </div>
+
+        <div class="ppm-preview full-span">
+          <span>سعر المتر المحسوب تلقائياً:</span>
+          <strong id="f-ppm-preview">—</strong>
+        </div>
+
+        <div class="field-group full-span">
+          <label for="f-features" class="field-label">مميزات العرض (افصل بينها بفاصلة)</label>
+          <input id="f-features" class="text-input" type="text" placeholder="مثال: كونر، شارع قار، زاوية">
+        </div>
+
+        <div class="checkbox-row full-span">
+          <label class="checkbox-label">
+            <input id="f-published" type="checkbox" checked>
+            منشور للعملاء في الموقع
+          </label>
+          <label class="checkbox-label">
+            <input id="f-urgent" type="checkbox">
+            تمييز كـ «مالك مستعجل»
+          </label>
+        </div>
+
+        <div class="internal-box full-span">
+          <label for="f-notes" class="field-label" style="color:#92400e;">ملاحظات داخلية للوكلاء فقط (لا تظهر للعملاء أبداً)</label>
+          <textarea id="f-notes" class="textarea-input" rows="2" placeholder="مثال: بانتظار تقرير سالم، رقم المالك، ملاحظات الكروكي..." style="margin-top:6px;"></textarea>
+        </div>
+
+        <div class="modal-footer full-span">
+          <button id="modal-cancel-btn" type="button" class="btn btn-outline">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ العرض</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

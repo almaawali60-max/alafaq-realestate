@@ -1,0 +1,29 @@
+{
+  "brandName": "الآفاق العقارية",
+  "brandFirst": "الآفاق",
+  "brandAccent": "العقارية",
+  "tagline": "أراضٍ وعقارات مختارة للبيع في سلطنة عُمان",
+  "description": "الآفاق العقارية — عروض الأراضي والعقارات في سلطنة عمان، دليل سعر المتر المحدّث تلقائياً، وخدمة طلب الأراضي المباشرة.",
+  "currency": "ر.ع",
+  "whatsapp": {
+    "primary": "96898088899",
+    "display": "98088899"
+  },
+  "phones": [
+    { "label": "الخط الرئيسي / واتساب", "display": "98088899", "tel": "+96898088899", "whatsapp": "96898088899" },
+    { "label": "خط إضافي", "display": "99882167", "tel": "+96899882167", "whatsapp": "96899882167" }
+  ],
+  "instagram": {
+    "handle": "@alafaq_realest",
+    "url": "https://instagram.com/alafaq_realest"
+  },
+  "github": {
+    "owner": "almaawali60-max",
+    "repo": "alafaq-realestate",
+    "branch": "main",
+    "listingsPath": "data/listings.json",
+    "sitePath": "data/site.json"
+  },
+  "footerNote": "شركة الآفاق العقارية — سلطنة عُمان",
+  "year": 2026
+}
