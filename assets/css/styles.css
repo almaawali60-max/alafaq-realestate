@@ -951,6 +951,177 @@ main {
 }
 
 /* ==========================================================================
+   Offer Separation Tabs, Origin Badges, Market Insights & Social Accounts
+   ========================================================================== */
+
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.cat-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.cat-tab:hover {
+  border-color: var(--navy-900);
+  color: var(--navy-900);
+}
+
+.cat-tab.active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #fff;
+}
+
+.cat-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(11, 35, 64, 0.08);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.cat-tab.active .cat-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.origin-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.origin-company {
+  background: rgba(11, 35, 64, 0.08);
+  color: var(--navy-900);
+}
+
+.origin-external {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.market-pulse {
+  background: linear-gradient(135deg, var(--sand-50), #fff);
+  border: 1px solid var(--sand-300);
+  border-right: 4px solid var(--crimson-600);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.insight-card {
+  background: var(--sand-50);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.insight-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.insight-tag {
+  background: var(--navy-900);
+  color: #fff;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.insight-card h3 {
+  margin: 0;
+  font-size: 1.03rem;
+  font-weight: 800;
+  color: var(--navy-900);
+  line-height: 1.4;
+}
+
+.insight-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.social-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.social-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.social-btn.light {
+  background: var(--sand-50);
+  color: var(--navy-900);
+  border-color: var(--border-strong);
+}
+
+.social-btn.light:hover {
+  background: var(--sand-200);
+}
+
+/* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
 

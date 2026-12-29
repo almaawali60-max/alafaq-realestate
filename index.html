@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>الآفاق العقارية | أراضٍ وعقارات للبيع في سلطنة عُمان</title>
-  <meta name="description" content="الآفاق العقارية — عروض الأراضي والعقارات في سلطنة عُمان، دليل سعر المتر المحدّث تلقائياً، وخدمة طلب الأراضي المباشرة. للتواصل: 98088899 - 99882167">
+  <meta name="description" content="الآفاق العقارية — عروض الأراضي والعقارات في سلطنة عُمان، معلومات عقارية محدثة، دليل سعر المتر التلقائي، وخدمة طلب الأراضي المباشرة. للتواصل: 98088899 - 99882167">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_OM">
   <meta property="og:title" content="الآفاق العقارية | أراضٍ وعقارات للبيع في سلطنة عُمان">
-  <meta property="og:description" content="تصفح أحدث عروض الأراضي والعقارات في مسقط وبركاء وبدبد مع دليل سعر المتر والتواصل المباشر عبر واتساب.">
+  <meta property="og:description" content="عروض مباشرة وعروض موثقة من المالك في مسقط وبركاء وبدبد مع معلومات عقارية محدثة ودليل سعر المتر.">
   <meta name="theme-color" content="#0b2340">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2340'/%3E%3Cpath d='M16 44L32 18L48 44H39L32 32L25 44H16Z' fill='%23c8102e'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,7 @@
 
       <nav class="nav-links" aria-label="التنقل الرئيسي">
         <a href="#listings">العروض المتاحة</a>
+        <a href="#market-insights">معلومات عقارية</a>
         <a href="#price-guide">دليل سعر المتر</a>
         <a href="#request-land">اطلب أرضك</a>
       </nav>
@@ -34,7 +35,7 @@
         <a id="nav-whatsapp" href="https://wa.me/96898088899" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
           واتساب مباشر
         </a>
-        <a href="admin.html" class="btn btn-ghost-light btn-sm" title="بوابة إدارة العروض للوكلاء">
+        <a href="admin.html" class="btn btn-ghost-light btn-sm" title="بوابة إدارة العروض والوكلاء">
           إدارة العروض
         </a>
       </div>
@@ -45,12 +46,12 @@
     <div class="container hero-layout">
       <div>
         <h1 class="hero-title">الآفاق العقارية في سلطنة عُمان</h1>
-        <p id="hero-tagline" class="hero-subtitle">أراضٍ وعقارات مختارة للبيع بأسعار واضحة وتحديث مستمر، مع دليل تلقائي لسعر المتر وتواصل مباشر.</p>
+        <p id="hero-tagline" class="hero-subtitle">أراضٍ وعقارات مختارة للبيع في سلطنة عُمان — عروض مباشرة وعروض موثقة من المالك.</p>
         <div id="hero-contacts" class="contact-strip">
           <a href="tel:+96898088899" class="contact-chip">اتصال: <span class="ltr">98088899</span></a>
           <a href="tel:+96899882167" class="contact-chip">اتصال: <span class="ltr">99882167</span></a>
-          <a href="https://instagram.com/alafaq_realest" target="_blank" rel="noopener noreferrer" class="contact-chip">إنستغرام: <span class="ltr">@alafaq_realest</span></a>
         </div>
+        <div id="hero-social" class="social-bar" aria-label="حسابات الشركة على منصات التواصل"></div>
       </div>
 
       <div class="hero-stats" aria-label="ملخص العروض">
@@ -102,9 +103,11 @@
             </select>
           </div>
           <div class="field-group">
-            <label for="filter-type" class="field-label">نوع العقار</label>
-            <select id="filter-type" class="select-input">
-              <option value="all">جميع الأنواع</option>
+            <label for="filter-origin" class="field-label">تصنيف المصدر</label>
+            <select id="filter-origin" class="select-input">
+              <option value="all">جميع العروض</option>
+              <option value="company">عروض الآفاق المباشرة</option>
+              <option value="external_owner">عروض خارجية من المالك</option>
             </select>
           </div>
           <div class="field-group">
@@ -143,7 +146,7 @@
           <button type="button" class="chip" data-quick="urgent">مالك مستعجل</button>
           <button type="button" class="chip" data-quick="corner">كونر / زاوية</button>
           <button type="button" class="chip" data-quick="under10k">أقل من 10,000 ر.ع</button>
-          <button type="button" class="chip" data-quick="commercial">سكني تجاري</button>
+          <button type="button" class="chip" data-quick="external_owner">من المالك (خارجي موثق)</button>
         </div>
       </div>
     </div>
@@ -153,13 +156,30 @@
     <section id="listings" class="section" aria-labelledby="listings-heading">
       <div class="section-header">
         <div>
-          <h2 id="listings-heading" class="section-title">العروض العقارية المتاحة</h2>
-          <p class="section-desc">جميع الأسعار بالريال العماني، وسعر المتر يُحسب تلقائياً حسب المساحة.</p>
+          <h2 id="listings-heading" class="section-title">العروض العقارية المصنّفة</h2>
+          <p class="section-desc">فصل واضح بين الأراضي السكنية والتجارية والشقق والاستراحات، مع تمييز العروض المباشرة والموثقة من المالك.</p>
         </div>
         <div id="results-count" class="results-meta">جاري تحميل العروض...</div>
       </div>
 
+      <div id="category-tabs" class="category-tabs" role="tablist" aria-label="تصنيفات العقارات"></div>
+
       <div id="listings-grid" class="listings-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="market-insights" class="section" aria-labelledby="insights-heading">
+      <div class="surface-card">
+        <div class="section-header" style="margin-bottom: 14px;">
+          <div>
+            <h2 id="insights-heading" class="section-title">معلومات عقارية محدثة — سوق عُمان</h2>
+            <p class="section-desc">خلاصة حركة السوق، نطاقات الأسعار، وإرشادات الشراء المحدثة دورياً عبر فريق ووكلاء الآفاق العقارية.</p>
+          </div>
+          <div id="insights-updated" class="results-meta"></div>
+        </div>
+
+        <div id="market-pulse" class="market-pulse" hidden></div>
+        <div id="insights-grid" class="insights-grid"></div>
+      </div>
     </section>
 
     <section id="price-guide" class="section" aria-labelledby="guide-heading">
@@ -197,7 +217,7 @@
         <div class="request-grid">
           <div class="request-info">
             <h2 id="request-heading">لم تجد الأرض المناسبة؟ اطلب أرضك</h2>
-            <p>حدّد المنطقة والمربع والميزانية وسيتواصل معك فريق الآفاق العقارية مباشرة عبر واتساب بأفضل الخيارات المتوفرة.</p>
+            <p>حدّد المنطقة والمربع والميزانية وسيتواصل معك فريق الآفاق العقارية مباشرة عبر واتساب بأفضل الخيارات المتوفرة من الملاك مباشرة.</p>
             <ol class="request-steps">
               <li><span class="step-dot">1</span> اختر الولاية والمرحلة ونوع العقار المطلوب.</li>
               <li><span class="step-dot">2</span> أدخل ميزانيتك التقريبية وأي مواصفات (كونر، مساحة...).</li>
@@ -257,10 +277,9 @@
         <strong id="footer-brand">شركة الآفاق العقارية</strong>
         <span id="footer-year"> © 2026</span>
       </div>
-      <div class="footer-links">
+      <div id="footer-links" class="footer-links">
         <a href="tel:+96898088899">98088899</a>
         <a href="tel:+96899882167">99882167</a>
-        <a href="https://instagram.com/alafaq_realest" target="_blank" rel="noopener noreferrer">@alafaq_realest</a>
         <a href="admin.html">بوابة إدارة الوكلاء</a>
       </div>
     </div>

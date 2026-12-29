@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-29",
+  "rules": {
+    "ownerDirectRequired": true,
+    "requireOriginalAdUrl": true,
+    "rejectBrokerKeywords": ["مكتب عقاري", "وسيط", "سمسار", "طرف مباشر", "عمولة مكتب"]
+  },
+  "records": []
+}

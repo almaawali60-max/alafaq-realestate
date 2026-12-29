@@ -1,4 +1,4 @@
-// Shared domain helpers for Al-Afaq Real Estate (used by both public site and admin console)
+// Shared domain helpers for Al-Afaq Real Estate (public storefront, admin console, and CLI agents)
 
 export const ALLOWED_STATUSES = ['متاحة', 'تحت المعاينة', 'محجوزة', 'مباعة'];
 export const ALLOWED_TYPES = [
@@ -10,6 +10,21 @@ export const ALLOWED_TYPES = [
   'مبنى',
   'أخرى',
 ];
+
+export const LISTING_ORIGINS = {
+  company: 'عرض مباشر من الآفاق',
+  external_owner: 'عرض خارجي من المالك',
+};
+
+export const LISTING_CATEGORIES = [
+  { id: 'all', label: 'جميع العروض' },
+  { id: 'residential_land', label: 'أراضٍ سكنية' },
+  { id: 'commercial', label: 'سكني تجاري' },
+  { id: 'apartments', label: 'شقق وفيلات ومبانٍ' },
+  { id: 'resorts', label: 'استراحات' },
+];
+
+export const LEAD_STATUSES = ['جديد', 'تم التواصل', 'مهتم', 'تحويل لمعاينة', 'مغلق'];
 
 export const COMMON_REGIONS = [
   'العامرات',
@@ -25,8 +40,11 @@ export const COMMON_REGIONS = [
   'غير محددة',
 ];
 
-// Terms that should never leak into public status/title fields
+// Terms that must never leak into public status/title fields
 export const INTERNAL_LEAK_PATTERNS = [/تقرير\s+سالم/i, /بانتظار\s+تقرير/i, /ملاحظة\s+داخلية/i];
+
+// Keywords that indicate a broker/intermediary instead of a direct owner
+export const BROKER_KEYWORDS = ['مكتب عقاري', 'وسيط', 'سمسار', 'طرف مباشر', 'عمولة مكتب', 'مباشر من الوكيل'];
 
 /**
  * Normalize Arabic and Latin text for forgiving search matching.
@@ -35,13 +53,28 @@ export function normalizeArabic(text) {
   if (!text) return '';
   return String(text)
     .toLowerCase()
-    .replace(/[\u064B-\u065F\u0670]/g, '') // diacritics
+    .replace(/[\u064B-\u065F\u0670]/g, '')
     .replace(/[أإآٱ]/g, 'ا')
     .replace(/ة/g, 'ه')
     .replace(/ى/g, 'ي')
     .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/**
+ * Classify a listing into a clean display category for offer separation.
+ */
+export function getListingCategory(item) {
+  const type = String(item?.type || '');
+  if (type === 'سكني تجاري') return 'commercial';
+  if (type === 'استراحة') return 'resorts';
+  if (type === 'شقة' || type === 'فيلا' || type === 'مبنى') return 'apartments';
+  return 'residential_land';
+}
+
+export function getOriginLabel(origin) {
+  return LISTING_ORIGINS[origin] || LISTING_ORIGINS.company;
 }
 
 /**
@@ -150,23 +183,60 @@ export function buildPriceGuide(listings) {
 }
 
 /**
- * Generate the next sequential ALF-XXX code from existing listings.
+ * Generate the next sequential ALF-XXX / LEAD-XXX / INS-XXX / TASK-XXX code.
  */
-export function generateNextCode(listings) {
+export function generateNextId(items, prefix = 'ALF', field = 'code') {
+  const regex = new RegExp(`^${prefix}-(\\d+)$`, 'i');
   let maxNum = 0;
-  for (const item of listings || []) {
-    const match = String(item.code || '').match(/^ALF-(\d+)$/i);
+  for (const item of items || []) {
+    const match = String(item?.[field] || '').match(regex);
     if (match) {
       maxNum = Math.max(maxNum, parseInt(match[1], 10));
     }
   }
-  return `ALF-${String(maxNum + 1).padStart(3, '0')}`;
+  return `${prefix}-${String(maxNum + 1).padStart(3, '0')}`;
+}
+
+export function generateNextCode(listings) {
+  return generateNextId(listings, 'ALF', 'code');
+}
+
+/**
+ * Automatically match a potential customer lead against active listings.
+ */
+export function matchListingsForLead(lead, listings, limit = 3) {
+  if (!lead || !Array.isArray(listings)) return [];
+  const reqRegion = normalizeArabic(lead.requestedRegion);
+  const reqType = normalizeArabic(lead.requestedType);
+  const budget = Number(lead.budgetOmr) || 0;
+
+  return listings
+    .filter((item) => item.published !== false && item.status !== 'مباعة')
+    .map((item) => {
+      let score = 0;
+      const regionHay = normalizeArabic(`${item.region} ${item.subArea} ${item.title}`);
+      if (reqRegion && regionHay.includes(reqRegion)) score += 45;
+      if (reqType && normalizeArabic(item.type) === reqType) score += 25;
+      if (budget > 0 && Number(item.priceOmr) > 0) {
+        const diffRatio = (Number(item.priceOmr) - budget) / budget;
+        if (diffRatio <= 0) score += 30;
+        else if (diffRatio <= 0.15) score += 18;
+        else if (diffRatio <= 0.3) score += 5;
+        else score -= 20;
+      }
+      if (item.status === 'متاحة') score += 10;
+      return { item, score };
+    })
+    .filter((entry) => entry.score >= 45)
+    .sort((a, b) => b.score - a.score || (a.item.priceOmr || 0) - (b.item.priceOmr || 0))
+    .slice(0, limit)
+    .map((entry) => entry.item);
 }
 
 /**
  * Validate a single listing object and return { errors: [], warnings: [] }.
  */
-export function validateListing(item) {
+export function validateListing(item, sourcingMap = null) {
   const errors = [];
   const warnings = [];
 
@@ -188,6 +258,37 @@ export function validateListing(item) {
   }
   if (item.type && !ALLOWED_TYPES.includes(item.type)) {
     errors.push(`نوع العقار غير معتمد (${item.type})`);
+  }
+
+  const origin = item.origin || 'company';
+  if (!Object.prototype.hasOwnProperty.call(LISTING_ORIGINS, origin)) {
+    errors.push(`مصدر العرض غير معتمد (${origin}). القيم المسموحة: company أو external_owner`);
+  }
+
+  // Enforce direct-from-owner rule for external listings
+  if (origin === 'external_owner') {
+    if (item.ownerDirect !== true) {
+      errors.push('العروض الخارجية يُشترط فيها أن تكون من المالك مباشرة (ownerDirect: true)');
+    }
+    const textToInspect = normalizeArabic(`${item.title || ''} ${(item.features || []).join(' ')}`);
+    for (const kw of BROKER_KEYWORDS) {
+      if (textToInspect.includes(normalizeArabic(kw))) {
+        errors.push(`تم رفض العرض الخارجي لاحتوائه على مؤشر وساطة (${kw}) — يُقبل المالك المباشر فقط`);
+      }
+    }
+    if (sourcingMap) {
+      const rec = sourcingMap.get(String(item.code || '').toUpperCase());
+      if (!rec) {
+        errors.push('العرض الخارجي يجب أن يرتبط بسجل وصول للإعلان الرئيسي داخل data/internal/sourcing.json');
+      } else {
+        if (!rec.originalAdUrl || !/^https?:\/\//i.test(rec.originalAdUrl)) {
+          errors.push('يجب حفظ رابط الإعلان الرئيسي (originalAdUrl) بصيغة http/https في سجل المصادر');
+        }
+        if (rec.ownerDirectConfirmed !== true) {
+          errors.push('يجب تأكيد أن الإعلان من المالك مباشرة (ownerDirectConfirmed: true) في سجل المصادر');
+        }
+      }
+    }
   }
 
   // Check for leaked internal notes in public fields

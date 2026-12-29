@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>بوابة إدارة العروض للوكلاء | الآفاق العقارية</title>
+  <title>مركز إدارة العروض والوكلاء | الآفاق العقارية</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#0b2340">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2340'/%3E%3Cpath d='M16 44L32 18L48 44H39L32 32L25 44H16Z' fill='%23c8102e'/%3E%3C/svg%3E">
@@ -17,8 +17,8 @@
   <header class="admin-header">
     <div class="container admin-header-row">
       <div>
-        <h1 class="admin-title">بوابة إدارة العروض — الآفاق العقارية</h1>
-        <p class="admin-sub">إضافة وتعديل العروض، فصل الملاحظات الداخلية للوكلاء، والنشر المباشر دون لمس كود الموقع.</p>
+        <h1 class="admin-title">مركز عمليات الآفاق العقارية والوكلاء</h1>
+        <p class="admin-sub">إدارة العروض المباشرة والخارجية (من المالك فقط)، العملاء المحتملين، مهام الوكلاء الاصطناعيين، المعلومات العقارية، وحسابات التواصل.</p>
       </div>
       <div class="admin-toolbar-actions">
         <button id="add-listing-btn" type="button" class="btn btn-crimson">+ إضافة عرض جديد</button>
@@ -29,31 +29,31 @@
 
   <div id="dirty-banner" class="dirty-banner" role="alert">
     <div class="container dirty-banner-inner">
-      <span>لديك تعديلات غير منشورة حالياً. يمكنك نشرها مباشرة إلى GitHub أو تنزيل ملف <code>listings.json</code>.</span>
+      <span id="dirty-summary">لديك تعديلات غير منشورة حالياً. يمكنك نشرها مباشرة إلى GitHub من تبويب «الحسابات والنشر».</span>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a href="#publish-panel" class="btn btn-primary btn-sm">الانتقال إلى النشر</a>
-        <button id="banner-download-btn" type="button" class="btn btn-outline btn-sm">تنزيل JSON</button>
+        <button id="banner-goto-publish" type="button" class="btn btn-primary btn-sm">الانتقال إلى النشر</button>
+        <button id="banner-download-btn" type="button" class="btn btn-outline btn-sm">تنزيل listings.json</button>
       </div>
     </div>
   </div>
 
   <main class="container admin-main">
-    <section class="kpi-grid" aria-label="ملخص إدارة العروض">
+    <section class="kpi-grid" aria-label="ملخص العمليات">
       <div class="kpi-card">
         <div class="kpi-label">إجمالي العروض</div>
         <div id="kpi-total" class="kpi-value">—</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">منشور للعملاء</div>
-        <div id="kpi-published" class="kpi-value">—</div>
+        <div class="kpi-label">عروض خارجية (من المالك)</div>
+        <div id="kpi-external" class="kpi-value">—</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">متاحة حالياً</div>
-        <div id="kpi-available" class="kpi-value">—</div>
+        <div class="kpi-label">عملاء محتملون</div>
+        <div id="kpi-leads" class="kpi-value">—</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">تحت المعاينة</div>
-        <div id="kpi-review" class="kpi-value">—</div>
+        <div class="kpi-label">مهام الوكلاء النشطة</div>
+        <div id="kpi-tasks" class="kpi-value">—</div>
       </div>
       <div class="kpi-card warn">
         <div class="kpi-label">تحتاج مراجعة بيانات</div>
@@ -61,133 +61,421 @@
       </div>
     </section>
 
-    <section class="admin-controls" aria-label="تصفية وأدوات الجدول">
-      <div class="controls-top">
-        <div class="field-group">
-          <label for="admin-search" class="field-label">بحث سريع (كود، عنوان، منطقة، ملاحظة داخلية)</label>
-          <input id="admin-search" class="text-input" type="search" placeholder="ابحث هنا... مثال: ALF-004 أو سالم أو الحشية">
-        </div>
-        <div class="field-group">
-          <label for="admin-filter-status" class="field-label">الحالة</label>
-          <select id="admin-filter-status" class="select-input">
-            <option value="all">جميع الحالات</option>
-            <option value="متاحة">متاحة</option>
-            <option value="تحت المعاينة">تحت المعاينة</option>
-            <option value="محجوزة">محجوزة</option>
-            <option value="مباعة">مباعة</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label for="admin-filter-vis" class="field-label">الظهور في الموقع</label>
-          <select id="admin-filter-vis" class="select-input">
-            <option value="all">الكل</option>
-            <option value="published">منشور</option>
-            <option value="hidden">مخفي</option>
-          </select>
-        </div>
-        <div class="field-group">
-          <label for="admin-filter-quality" class="field-label">جودة البيانات</label>
-          <select id="admin-filter-quality" class="select-input">
-            <option value="all">الكل</option>
-            <option value="warnings">تحتاج مراجعة فقط</option>
-            <option value="notes">بها ملاحظات داخلية</option>
-          </select>
-        </div>
-        <button id="admin-reset-btn" type="button" class="btn btn-outline">إعادة ضبط</button>
-      </div>
+    <nav id="admin-tabs" class="admin-tabs" role="tablist" aria-label="أقسام الإدارة">
+      <button type="button" class="admin-tab active" data-tab="listings" role="tab" aria-selected="true">
+        العروض والمصادر <span id="tab-count-listings" class="tab-badge">0</span>
+      </button>
+      <button type="button" class="admin-tab" data-tab="leads" role="tab" aria-selected="false">
+        العملاء المحتملون <span id="tab-count-leads" class="tab-badge">0</span>
+      </button>
+      <button type="button" class="admin-tab" data-tab="agents" role="tab" aria-selected="false">
+        منطق ومهام الوكلاء <span id="tab-count-tasks" class="tab-badge">0</span>
+      </button>
+      <button type="button" class="admin-tab" data-tab="insights" role="tab" aria-selected="false">
+        المعلومات العقارية <span id="tab-count-insights" class="tab-badge">0</span>
+      </button>
+      <button type="button" class="admin-tab" data-tab="settings" role="tab" aria-selected="false">
+        حسابات التواصل والنشر
+      </button>
+    </nav>
 
-      <div class="controls-bottom">
-        <div id="admin-count" class="results-meta">جاري التحميل...</div>
-        <div class="export-actions">
-          <button id="download-json-btn" type="button" class="btn btn-outline btn-sm">تنزيل listings.json</button>
-          <button id="copy-json-btn" type="button" class="btn btn-outline btn-sm">نسخ JSON</button>
-          <button id="export-csv-btn" type="button" class="btn btn-outline btn-sm">تصدير Excel (CSV)</button>
-          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
-            استيراد JSON
-            <input id="import-json-input" type="file" accept="application/json,.json" hidden>
-          </label>
-        </div>
-      </div>
-    </section>
-
-    <section class="table-card" aria-label="جدول العروض">
-      <div class="admin-table-wrap">
-        <table class="admin-table">
-          <thead>
-            <tr>
-              <th>الكود</th>
-              <th>العنوان والملاحظات الداخلية</th>
-              <th>الولاية / المرحلة</th>
-              <th>المساحة</th>
-              <th>السعر وسعر المتر</th>
-              <th>الحالة العامة</th>
-              <th>الظهور</th>
-              <th>إجراءات</th>
-            </tr>
-          </thead>
-          <tbody id="admin-table-body">
-            <tr><td colspan="8">جاري تحميل العروض...</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="publish-panel" class="publish-section" aria-labelledby="publish-heading">
-      <h2 id="publish-heading" class="section-title" style="font-size:1.3rem;">نشر التعديلات على الموقع المباشر</h2>
-      <p class="section-desc">الموقع يقرأ بياناته تلقائياً من ملف <code>data/listings.json</code>. اختر الطريقة الأنسب لك لتحديث الموقع:</p>
-
-      <div class="publish-grid">
-        <div class="publish-box">
-          <h3>1) النشر المباشر إلى GitHub Pages (بضغطة زر)</h3>
-          <p>أدخل رمز GitHub Personal Access Token (بصلاحية <code>Contents: Read & Write</code> لهذا المستودع). يُحفظ الرمز محلياً في متصفحك فقط ولا يُرسل لأي جهة غير GitHub.</p>
-
-          <div class="inline-fields">
-            <div class="field-group">
-              <label for="gh-owner" class="field-label">المالك (Owner)</label>
-              <input id="gh-owner" class="text-input" type="text" value="almaawali60-max" dir="ltr">
-            </div>
-            <div class="field-group">
-              <label for="gh-repo" class="field-label">المستودع (Repo)</label>
-              <input id="gh-repo" class="text-input" type="text" value="alafaq-realestate" dir="ltr">
-            </div>
-          </div>
-
-          <div class="inline-fields">
-            <div class="field-group">
-              <label for="gh-branch" class="field-label">الفرع (Branch)</label>
-              <input id="gh-branch" class="text-input" type="text" value="main" dir="ltr">
-            </div>
-            <div class="field-group">
-              <label for="gh-token" class="field-label">GitHub Token</label>
-              <input id="gh-token" class="text-input" type="password" placeholder="github_pat_..." dir="ltr" autocomplete="off">
-            </div>
-          </div>
-
+    <!-- TAB 1: LISTINGS & EXTERNAL OWNER SOURCING -->
+    <section id="panel-listings" class="tab-panel active">
+      <section class="admin-controls" aria-label="تصفية وأدوات الجدول">
+        <div class="controls-top">
           <div class="field-group">
-            <label for="gh-commit-msg" class="field-label">وصف التحديث (Commit Message)</label>
-            <input id="gh-commit-msg" class="text-input" type="text" value="تحديث قائمة العروض عبر بوابة الوكلاء">
+            <label for="admin-search" class="field-label">بحث سريع (كود، عنوان، منطقة، ملاحظة داخلية)</label>
+            <input id="admin-search" class="text-input" type="search" placeholder="ابحث هنا... مثال: ALF-004 أو سالم أو الحشية">
           </div>
-
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <button id="publish-github-btn" type="button" class="btn btn-whatsapp">نشر التعديلات الآن إلى GitHub</button>
-            <button id="clear-token-btn" type="button" class="btn btn-outline btn-sm">مسح الرمز المحفوظ</button>
+          <div class="field-group">
+            <label for="admin-filter-origin" class="field-label">المصدر</label>
+            <select id="admin-filter-origin" class="select-input">
+              <option value="all">جميع المصادر</option>
+              <option value="company">عرض مباشر من الآفاق</option>
+              <option value="external_owner">عرض خارجي (من المالك)</option>
+            </select>
           </div>
-          <div id="publish-status" class="publish-status" role="status"></div>
+          <div class="field-group">
+            <label for="admin-filter-status" class="field-label">الحالة</label>
+            <select id="admin-filter-status" class="select-input">
+              <option value="all">جميع الحالات</option>
+              <option value="متاحة">متاحة</option>
+              <option value="تحت المعاينة">تحت المعاينة</option>
+              <option value="محجوزة">محجوزة</option>
+              <option value="مباعة">مباعة</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="admin-filter-quality" class="field-label">جودة البيانات</label>
+            <select id="admin-filter-quality" class="select-input">
+              <option value="all">الكل</option>
+              <option value="warnings">تحتاج مراجعة فقط</option>
+              <option value="notes">بها ملاحظات داخلية</option>
+            </select>
+          </div>
+          <button id="admin-reset-btn" type="button" class="btn btn-outline">إعادة ضبط</button>
         </div>
 
-        <div class="publish-box">
-          <h3>2) التحديث اليدوي أو عبر الوكلاء الآليين</h3>
-          <p>إذا لم يكن لديك GitHub Token هنا، يمكنك تنزيل ملف <code>listings.json</code> المحدّث واستبداله في المستودع داخل مجلد <code>data/</code>، وسيحدّث GitHub Pages الموقع تلقائياً.</p>
-          <p>كما يمكن لأي وكيل ذكاء اصطناعي إدارة العروض مباشرة من سطر الأوامر عبر:</p>
-          <pre style="margin:0;padding:12px;border-radius:10px;background:#0b2340;color:#e2e8f0;font-size:0.8rem;overflow-x:auto;direction:ltr;text-align:left;">node scripts/manage.mjs add --title "..." --region "العامرات" --area 600 --price 12000
-node scripts/manage.mjs status ALF-004 "متاحة"
-node scripts/validate.mjs</pre>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button id="box-download-btn" type="button" class="btn btn-primary btn-sm">تنزيل data/listings.json</button>
-            <button id="run-validation-btn" type="button" class="btn btn-outline btn-sm">فحص جودة جميع العروض</button>
+        <div class="controls-bottom">
+          <div id="admin-count" class="results-meta">جاري التحميل...</div>
+          <div class="export-actions">
+            <button id="download-json-btn" type="button" class="btn btn-outline btn-sm">تنزيل listings.json</button>
+            <button id="copy-json-btn" type="button" class="btn btn-outline btn-sm">نسخ JSON</button>
+            <button id="export-csv-btn" type="button" class="btn btn-outline btn-sm">تصدير Excel (CSV)</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+              استيراد JSON
+              <input id="import-json-input" type="file" accept="application/json,.json" hidden>
+            </label>
           </div>
+        </div>
+      </section>
+
+      <section class="table-card" aria-label="جدول العروض">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>الكود</th>
+                <th>العنوان والمصدر والملاحظات الداخلية</th>
+                <th>الولاية / المرحلة</th>
+                <th>المساحة</th>
+                <th>السعر وسعر المتر</th>
+                <th>الحالة العامة</th>
+                <th>الظهور</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body">
+              <tr><td colspan="8">جاري تحميل العروض...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB 2: POTENTIAL CUSTOMERS / LEADS -->
+    <section id="panel-leads" class="tab-panel">
+      <div class="privacy-notice">
+        <strong>تنبيه خصوصية:</strong> سجل العملاء المحتملين (<code>data/internal/leads.json</code>) لا يظهر أبداً في الموقع العام، ويُستخدم لإدارة طلبات العملاء ومطابقتها تلقائياً مع العروض. إذا كان المستودع عاماً (Public) يُفضّل حفظ روابط الحسابات/المنشورات وتجنب حفظ أرقام الهواتف الشخصية للعملاء داخل Git.
+      </div>
+
+      <div class="surface-card" style="margin-bottom:18px;">
+        <div class="section-header" style="margin-bottom:14px;">
+          <div>
+            <h2 class="section-title" style="font-size:1.2rem;">إضافة عميل محتمل (مرصود عبر الوكلاء أو المنصات)</h2>
+            <p class="section-desc">سيقوم النظام تلقائياً باقتراح العروض المطابقة للمنطقة والميزانية.</p>
+          </div>
+        </div>
+        <form id="lead-form" class="request-form">
+          <div class="field-group">
+            <label for="l-name" class="field-label">اسم العميل / الحساب *</label>
+            <input id="l-name" class="text-input" type="text" required placeholder="مثال: حساب باحث عن أرض في العامرات">
+          </div>
+          <div class="field-group">
+            <label for="l-platform" class="field-label">المنصة</label>
+            <select id="l-platform" class="select-input">
+              <option value="إنستغرام">إنستغرام</option>
+              <option value="إكس (تويتر)">إكس (تويتر)</option>
+              <option value="فيسبوك">فيسبوك</option>
+              <option value="واتساب">واتساب</option>
+              <option value="السوق المفتوح">السوق المفتوح</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="l-region" class="field-label">المنطقة المطلوبة *</label>
+            <input id="l-region" class="text-input" type="text" required placeholder="مثال: العامرات، السيب، بركاء">
+          </div>
+          <div class="field-group">
+            <label for="l-budget" class="field-label">الميزانية التقريبية (ر.ع)</label>
+            <input id="l-budget" class="text-input" type="number" min="0" dir="ltr" placeholder="12000">
+          </div>
+          <div class="field-group">
+            <label for="l-type" class="field-label">نوع العقار المطلوب</label>
+            <select id="l-type" class="select-input">
+              <option value="أرض سكنية">أرض سكنية</option>
+              <option value="سكني تجاري">سكني تجاري</option>
+              <option value="شقة">شقة</option>
+              <option value="استراحة">استراحة</option>
+              <option value="فيلا">فيلا</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="l-url" class="field-label">رابط المنشور أو الحساب الأصلي *</label>
+            <input id="l-url" class="text-input" type="url" dir="ltr" required placeholder="https://...">
+          </div>
+          <div class="field-group full-span">
+            <label for="l-req" class="field-label">تفاصيل الطلب ووسيلة التواصل</label>
+            <input id="l-req" class="text-input" type="text" placeholder="مثال: يبحث عن أرض 600م كونر في مدينة النهضة — التواصل عبر رسائل إنستغرام">
+          </div>
+          <div class="full-span" style="display:flex;justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary">+ تسجيل عميل محتمل</button>
+          </div>
+        </form>
+      </div>
+
+      <section class="table-card">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>المعرف</th>
+                <th>العميل والمنصة</th>
+                <th>الطلب والميزانية</th>
+                <th>العروض المطابقة تلقائياً</th>
+                <th>الحالة</th>
+                <th>رابط الوصول</th>
+              </tr>
+            </thead>
+            <tbody id="leads-table-body">
+              <tr><td colspan="6">جاري تحميل سجل العملاء...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB 3: AI AGENTS LOGIC & MISSIONS -->
+    <section id="panel-agents" class="tab-panel">
+      <div id="agents-overview" class="agents-grid"></div>
+
+      <div class="surface-card" style="margin-bottom:18px;">
+        <h2 class="section-title" style="font-size:1.2rem;margin-bottom:12px;">إسناد مهمة جديدة لوكيل اصطناعي</h2>
+        <form id="task-form" class="request-form">
+          <div class="field-group">
+            <label for="t-agent" class="field-label">الوكيل المسؤول</label>
+            <select id="t-agent" class="select-input">
+              <option value="agent-sourcing">وكيل العروض الخارجية (من المالك فقط)</option>
+              <option value="agent-leads">وكيل استقطاب العملاء المحتملين</option>
+              <option value="agent-market">وكيل المعلومات العقارية</option>
+              <option value="agent-qa">وكيل التدقيق والنشر</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="t-priority" class="field-label">الأولوية</label>
+            <select id="t-priority" class="select-input">
+              <option value="عالية">عالية</option>
+              <option value="متوسطة">متوسطة</option>
+              <option value="منخفضة">منخفضة</option>
+            </select>
+          </div>
+          <div class="field-group full-span">
+            <label for="t-title" class="field-label">عنوان المهمة *</label>
+            <input id="t-title" class="text-input" type="text" required placeholder="مثال: البحث عن أراضٍ من المالك مباشرة في المعبيلة أقل من 55 ألف">
+          </div>
+          <div class="field-group full-span">
+            <label for="t-criteria" class="field-label">الشروط والمعايير الإلزامية</label>
+            <input id="t-criteria" class="text-input" type="text" placeholder="مثال: من المالك فقط + حفظ رابط الإعلان الرئيسي + مطابقة السعر مع دليل المتر">
+          </div>
+          <div class="full-span" style="display:flex;justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary">+ إضافة مهمة للوكلاء</button>
+          </div>
+        </form>
+      </div>
+
+      <section class="table-card">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>المعرف</th>
+                <th>الوكيل</th>
+                <th>المهمة والشروط</th>
+                <th>الأولوية</th>
+                <th>الحالة</th>
+                <th>آخر مخرجات</th>
+              </tr>
+            </thead>
+            <tbody id="tasks-table-body">
+              <tr><td colspan="6">جاري تحميل مهام الوكلاء...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB 4: MARKET INSIGHTS -->
+    <section id="panel-insights" class="tab-panel">
+      <div class="surface-card" style="margin-bottom:18px;">
+        <h2 class="section-title" style="font-size:1.2rem;margin-bottom:12px;">نبض السوق العقاري وإضافة معلومة محدثة</h2>
+        <div class="field-group" style="margin-bottom:16px;">
+          <label for="ins-pulse" class="field-label">ملخص نبض السوق (يظهر أعلى قسم المعلومات العقارية في الموقع)</label>
+          <textarea id="ins-pulse" class="textarea-input" rows="2"></textarea>
+        </div>
+
+        <form id="insight-form" class="request-form">
+          <div class="field-group">
+            <label for="ins-title" class="field-label">عنوان المعلومة / التحديث *</label>
+            <input id="ins-title" class="text-input" type="text" required placeholder="مثال: ارتفاع الطلب على أراضي الحشية الثالثة">
+          </div>
+          <div class="field-group">
+            <label for="ins-region" class="field-label">المنطقة *</label>
+            <input id="ins-region" class="text-input" type="text" required placeholder="مثال: العامرات / مسقط">
+          </div>
+          <div class="field-group">
+            <label for="ins-tag" class="field-label">التصنيف</label>
+            <select id="ins-tag" class="select-input">
+              <option value="تحديث أسعار">تحديث أسعار</option>
+              <option value="اتجاهات الطلب">اتجاهات الطلب</option>
+              <option value="فرص استثمارية">فرص استثمارية</option>
+              <option value="دليل المشتري">دليل المشتري</option>
+              <option value="أخبار عقارية">أخبار عقارية</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="ins-agent" class="field-label">المصدر / الوكيل</label>
+            <input id="ins-agent" class="text-input" type="text" value="وكيل السوق العقاري">
+          </div>
+          <div class="field-group full-span">
+            <label for="ins-summary" class="field-label">تفاصيل المعلومة *</label>
+            <textarea id="ins-summary" class="textarea-input" rows="2" required placeholder="ملخص دقيق ومفيد للمشتري أو المستثمر..."></textarea>
+          </div>
+          <div class="full-span" style="display:flex;justify-content:flex-end;">
+            <button type="submit" class="btn btn-primary">+ إضافة معلومة عقارية</button>
+          </div>
+        </form>
+      </div>
+
+      <section class="table-card">
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>المعرف</th>
+                <th>العنوان والملخص</th>
+                <th>المنطقة والتصنيف</th>
+                <th>التاريخ</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="insights-table-body">
+              <tr><td colspan="5">جاري تحميل المعلومات العقارية...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- TAB 5: SOCIAL ACCOUNTS & GITHUB PUBLISH -->
+    <section id="panel-settings" class="tab-panel">
+      <div class="surface-card" style="margin-bottom:20px;">
+        <h2 class="section-title" style="font-size:1.25rem;">ربط حسابات الشركة (إنستغرام، إكس/تويتر، فيسبوك)</h2>
+        <p class="section-desc">أضف روابط الحسابات الرسمية للشركة وفعّلها لتظهر فوراً في أعلى وأسفل الموقع العام، وتُستخدم كمرجع للوكلاء الاصطناعيين.</p>
+
+        <div class="social-editor-grid">
+          <div class="social-editor-card">
+            <label class="checkbox-label">
+              <input id="soc-ig-enabled" type="checkbox" checked>
+              تفعيل حساب إنستغرام
+            </label>
+            <div class="field-group">
+              <label for="soc-ig-handle" class="field-label">المعرف (Handle)</label>
+              <input id="soc-ig-handle" class="text-input" type="text" dir="ltr" placeholder="@alafaq_realest">
+            </div>
+            <div class="field-group">
+              <label for="soc-ig-url" class="field-label">رابط الحساب</label>
+              <input id="soc-ig-url" class="text-input" type="url" dir="ltr" placeholder="https://instagram.com/alafaq_realest">
+            </div>
+          </div>
+
+          <div class="social-editor-card">
+            <label class="checkbox-label">
+              <input id="soc-tw-enabled" type="checkbox">
+              تفعيل حساب إكس (تويتر)
+            </label>
+            <div class="field-group">
+              <label for="soc-tw-handle" class="field-label">المعرف (Handle)</label>
+              <input id="soc-tw-handle" class="text-input" type="text" dir="ltr" placeholder="@alafaq_realest">
+            </div>
+            <div class="field-group">
+              <label for="soc-tw-url" class="field-label">رابط الحساب</label>
+              <input id="soc-tw-url" class="text-input" type="url" dir="ltr" placeholder="https://x.com/...">
+            </div>
+          </div>
+
+          <div class="social-editor-card">
+            <label class="checkbox-label">
+              <input id="soc-fb-enabled" type="checkbox">
+              تفعيل صفحة فيسبوك
+            </label>
+            <div class="field-group">
+              <label for="soc-fb-handle" class="field-label">اسم الصفحة</label>
+              <input id="soc-fb-handle" class="text-input" type="text" placeholder="الآفاق العقارية">
+            </div>
+            <div class="field-group">
+              <label for="soc-fb-url" class="field-label">رابط الصفحة</label>
+              <input id="soc-fb-url" class="text-input" type="url" dir="ltr" placeholder="https://facebook.com/...">
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+          <button id="save-social-btn" type="button" class="btn btn-primary">حفظ إعدادات الحسابات</button>
         </div>
       </div>
+
+      <section id="publish-panel" class="publish-section" style="margin-top:0;" aria-labelledby="publish-heading">
+        <h2 id="publish-heading" class="section-title" style="font-size:1.25rem;">نشر التعديلات على الموقع المباشر (GitHub Pages)</h2>
+        <p class="section-desc">ينشر تلقائياً جميع الملفات المعدّلة (العروض، سجل المصادر، العملاء، المهام، المعلومات العقارية، وحسابات التواصل) إلى المستودع.</p>
+
+        <div class="publish-grid">
+          <div class="publish-box">
+            <h3>1) النشر المباشر إلى GitHub بضغطة زر</h3>
+            <p>أدخل GitHub Personal Access Token (بصلاحية <code>Contents: Read & Write</code>). يُحفظ الرمز محلياً في متصفحك فقط.</p>
+
+            <div class="inline-fields">
+              <div class="field-group">
+                <label for="gh-owner" class="field-label">المالك (Owner)</label>
+                <input id="gh-owner" class="text-input" type="text" value="almaawali60-max" dir="ltr">
+              </div>
+              <div class="field-group">
+                <label for="gh-repo" class="field-label">المستودع (Repo)</label>
+                <input id="gh-repo" class="text-input" type="text" value="alafaq-realestate" dir="ltr">
+              </div>
+            </div>
+
+            <div class="inline-fields">
+              <div class="field-group">
+                <label for="gh-branch" class="field-label">الفرع (Branch)</label>
+                <input id="gh-branch" class="text-input" type="text" value="main" dir="ltr">
+              </div>
+              <div class="field-group">
+                <label for="gh-token" class="field-label">GitHub Token</label>
+                <input id="gh-token" class="text-input" type="password" placeholder="github_pat_..." dir="ltr" autocomplete="off">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="gh-commit-msg" class="field-label">وصف التحديث (Commit Message)</label>
+              <input id="gh-commit-msg" class="text-input" type="text" value="تحديث بيانات الآفاق العقارية عبر مركز الوكلاء">
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <button id="publish-github-btn" type="button" class="btn btn-whatsapp">نشر جميع التعديلات الآن إلى GitHub</button>
+              <button id="clear-token-btn" type="button" class="btn btn-outline btn-sm">مسح الرمز المحفوظ</button>
+            </div>
+            <div id="publish-status" class="publish-status" role="status"></div>
+          </div>
+
+          <div class="publish-box">
+            <h3>2) أوامر الوكلاء الاصطناعيين (CLI)</h3>
+            <p>يمكن للوكلاء الاصطناعيين تنفيذ كل العمليات بأمان عبر الأداة المدمجة دون لمس كود HTML:</p>
+            <pre style="margin:0;padding:12px;border-radius:10px;background:#0b2340;color:#e2e8f0;font-size:0.78rem;overflow-x:auto;direction:ltr;text-align:left;"># إضافة عرض خارجي (يشترط من المالك + حفظ رابط الإعلان الرئيسي)
+node scripts/manage.mjs add-external --title "..." --region "العامرات" --area 600 --price 9500 --owner-direct --ad-url "https://..." --platform "إنستغرام" --contact "..."
+
+# تسجيل عميل محتمل مع مطابقة العروض تلقائياً
+node scripts/manage.mjs lead-add --name "..." --region "العامرات" --budget 10000 --platform "إنستغرام" --url "https://..."
+
+# إضافة معلومة عقارية محدثة + فحص الجودة
+node scripts/manage.mjs insight-add --title "..." --region "العامرات" --summary "..."
+node scripts/validate.mjs</pre>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button id="box-download-btn" type="button" class="btn btn-primary btn-sm">تنزيل listings.json</button>
+              <button id="run-validation-btn" type="button" class="btn btn-outline btn-sm">فحص جودة جميع العروض</button>
+            </div>
+          </div>
+        </div>
+      </section>
     </section>
   </main>
 
@@ -208,6 +496,14 @@ node scripts/validate.mjs</pre>
         </div>
 
         <div class="field-group">
+          <label for="f-origin" class="field-label">تصنيف مصدر العرض *</label>
+          <select id="f-origin" class="select-input">
+            <option value="company">عرض مباشر من الآفاق</option>
+            <option value="external_owner">عرض خارجي (من المالك مباشرة فقط)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
           <label for="f-type" class="field-label">نوع العقار *</label>
           <select id="f-type" class="select-input">
             <option value="أرض سكنية">أرض سكنية</option>
@@ -217,6 +513,16 @@ node scripts/validate.mjs</pre>
             <option value="فيلا">فيلا</option>
             <option value="مبنى">مبنى</option>
             <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="f-status" class="field-label">الحالة العامة للعملاء *</label>
+          <select id="f-status" class="select-input">
+            <option value="متاحة">متاحة</option>
+            <option value="تحت المعاينة">تحت المعاينة</option>
+            <option value="محجوزة">محجوزة</option>
+            <option value="مباعة">مباعة</option>
           </select>
         </div>
 
@@ -253,16 +559,6 @@ node scripts/validate.mjs</pre>
         </div>
 
         <div class="field-group">
-          <label for="f-status" class="field-label">الحالة العامة للعملاء *</label>
-          <select id="f-status" class="select-input">
-            <option value="متاحة">متاحة</option>
-            <option value="تحت المعاينة">تحت المعاينة</option>
-            <option value="محجوزة">محجوزة</option>
-            <option value="مباعة">مباعة</option>
-          </select>
-        </div>
-
-        <div class="field-group">
           <label for="f-area" class="field-label">المساحة (متر مربع)</label>
           <input id="f-area" class="text-input" type="number" min="1" step="1" dir="ltr" placeholder="600">
         </div>
@@ -272,14 +568,48 @@ node scripts/validate.mjs</pre>
           <input id="f-price" class="text-input" type="number" min="1" step="1" required dir="ltr" placeholder="8500">
         </div>
 
+        <div class="field-group">
+          <label for="f-features" class="field-label">المميزات (بفاصلة)</label>
+          <input id="f-features" class="text-input" type="text" placeholder="كونر، شارع قار">
+        </div>
+
         <div class="ppm-preview full-span">
           <span>سعر المتر المحسوب تلقائياً:</span>
           <strong id="f-ppm-preview">—</strong>
         </div>
 
-        <div class="field-group full-span">
-          <label for="f-features" class="field-label">مميزات العرض (افصل بينها بفاصلة)</label>
-          <input id="f-features" class="text-input" type="text" placeholder="مثال: كونر، شارع قار، زاوية">
+        <!-- External Direct-From-Owner Sourcing Section (Internal Only) -->
+        <div id="external-sourcing-box" class="sourcing-box full-span" hidden>
+          <div class="full-span" style="font-weight:800;color:#075985;font-size:0.9rem;">
+            بيانات الإعلان الخارجي الرئيسي (داخلي للوكلاء فقط — لا يظهر للعملاء)
+          </div>
+          <label class="checkbox-label full-span" style="color:#075985;">
+            <input id="f-owner-confirmed" type="checkbox">
+            أؤكد أن الإعلان من المالك مباشرة وليس من وسيط أو مكتب عقاري *
+          </label>
+          <div class="field-group">
+            <label for="f-ad-url" class="field-label">رابط الإعلان الرئيسي *</label>
+            <input id="f-ad-url" class="text-input" type="url" dir="ltr" placeholder="https://...">
+          </div>
+          <div class="field-group">
+            <label for="f-ad-platform" class="field-label">المنصة</label>
+            <select id="f-ad-platform" class="select-input">
+              <option value="إنستغرام">إنستغرام</option>
+              <option value="إكس (تويتر)">إكس (تويتر)</option>
+              <option value="فيسبوك">فيسبوك</option>
+              <option value="السوق المفتوح">السوق المفتوح</option>
+              <option value="OLX / دوبيزل">OLX / دوبيزل</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="f-ad-contact" class="field-label">طريقة الوصول لصاحب الإعلان *</label>
+            <input id="f-ad-contact" class="text-input" type="text" placeholder="معرف الحساب / مرجع الإعلان / وسيلة التواصل">
+          </div>
+          <div class="field-group">
+            <label for="f-ad-evidence" class="field-label">دليل أنه من المالك</label>
+            <input id="f-ad-evidence" class="text-input" type="text" placeholder="مثال: نص الإعلان (من المالك مباشرة)">
+          </div>
         </div>
 
         <div class="checkbox-row full-span">
@@ -295,7 +625,7 @@ node scripts/validate.mjs</pre>
 
         <div class="internal-box full-span">
           <label for="f-notes" class="field-label" style="color:#92400e;">ملاحظات داخلية للوكلاء فقط (لا تظهر للعملاء أبداً)</label>
-          <textarea id="f-notes" class="textarea-input" rows="2" placeholder="مثال: بانتظار تقرير سالم، رقم المالك، ملاحظات الكروكي..." style="margin-top:6px;"></textarea>
+          <textarea id="f-notes" class="textarea-input" rows="2" placeholder="مثال: بانتظار تقرير سالم، ملاحظات الكروكي..." style="margin-top:6px;"></textarea>
         </div>
 
         <div class="modal-footer full-span">

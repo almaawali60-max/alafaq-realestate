@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-29",
+  "leads": [
+    {
+      "id": "LEAD-001",
+      "name": "نموذج عميل باحث عن أرض بالعامرات",
+      "sourcePlatform": "إنستغرام",
+      "sourceUrl": "https://instagram.com/alafaq_realest",
+      "contactHint": "رسائل إنستغرام المباشرة (نموذج تجريبي للاستبدال)",
+      "requestedRegion": "العامرات",
+      "requestedType": "أرض سكنية",
+      "budgetOmr": 10000,
+      "requirements": "أرض سكنية 600 متر في مدينة النهضة أو الحشية — جاهزة للشراء",
+      "status": "جديد",
+      "foundByAgent": "وكيل استقطاب العملاء",
+      "createdAt": "2026-12-29",
+      "notes": "سجل نموذجي لتوضيح آلية عمل وكيل البحث عن العملاء المحتملين والمطابقة التلقائية مع العروض."
+    }
+  ]
+}

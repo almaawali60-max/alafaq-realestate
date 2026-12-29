@@ -16,7 +16,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-003",
@@ -32,7 +34,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-004",
@@ -48,7 +52,9 @@
       "features": [],
       "published": true,
       "internalNotes": "بانتظار تقرير سالم",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-005",
@@ -61,10 +67,14 @@
       "priceOmr": 3200,
       "status": "تحت المعاينة",
       "urgent": false,
-      "features": ["كونر"],
+      "features": [
+        "كونر"
+      ],
       "published": true,
       "internalNotes": "بانتظار تقرير سالم",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-006",
@@ -80,7 +90,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-007",
@@ -96,7 +108,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-008",
@@ -109,10 +123,14 @@
       "priceOmr": 3700,
       "status": "تحت المعاينة",
       "urgent": false,
-      "features": ["كونر"],
+      "features": [
+        "كونر"
+      ],
       "published": true,
       "internalNotes": "بانتظار تقرير سالم",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-011",
@@ -128,7 +146,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-012",
@@ -144,7 +164,9 @@
       "features": [],
       "published": true,
       "internalNotes": "مراجعة مطلوبة: يرجى إضافة اسم المنطقة والولاية",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-013",
@@ -160,7 +182,9 @@
       "features": [],
       "published": true,
       "internalNotes": "مراجعة مطلوبة: يرجى تحديد اسم المنطقة/الولاية لمربع 8",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-014",
@@ -176,7 +200,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-015",
@@ -189,10 +215,14 @@
       "priceOmr": 210000,
       "status": "متاحة",
       "urgent": false,
-      "features": ["سكني تجاري"],
+      "features": [
+        "سكني تجاري"
+      ],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-016",
@@ -208,7 +238,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-017",
@@ -224,7 +256,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-018",
@@ -240,7 +274,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-019",
@@ -256,7 +292,9 @@
       "features": [],
       "published": true,
       "internalNotes": "بانتظار تقرير سالم",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-020",
@@ -272,7 +310,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-021",
@@ -288,7 +328,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-022",
@@ -304,7 +346,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-023",
@@ -317,10 +361,14 @@
       "priceOmr": 4200,
       "status": "متاحة",
       "urgent": false,
-      "features": ["كونر"],
+      "features": [
+        "كونر"
+      ],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-024",
@@ -336,7 +384,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-025",
@@ -352,7 +402,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-026",
@@ -365,10 +417,14 @@
       "priceOmr": 102000,
       "status": "متاحة",
       "urgent": false,
-      "features": ["كونر"],
+      "features": [
+        "كونر"
+      ],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-027",
@@ -381,10 +437,14 @@
       "priceOmr": 65000,
       "status": "متاحة",
       "urgent": false,
-      "features": ["كونر"],
+      "features": [
+        "كونر"
+      ],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-028",
@@ -397,10 +457,14 @@
       "priceOmr": 10000,
       "status": "متاحة",
       "urgent": true,
-      "features": ["مالك مستعجل"],
+      "features": [
+        "مالك مستعجل"
+      ],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-029",
@@ -416,7 +480,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-030",
@@ -429,10 +495,14 @@
       "priceOmr": 8000,
       "status": "متاحة",
       "urgent": false,
-      "features": ["سوبر كونر"],
+      "features": [
+        "سوبر كونر"
+      ],
       "published": true,
       "internalNotes": "مراجعة مطلوبة: المساحة بالمتر غير مضافة",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-031",
@@ -448,7 +518,9 @@
       "features": [],
       "published": true,
       "internalNotes": "مراجعة مطلوبة: تم تصحيح الاسم من (مدنية الرابعة) يرجى التأكد",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-032",
@@ -461,10 +533,14 @@
       "priceOmr": 5200,
       "status": "متاحة",
       "urgent": false,
-      "features": ["زاوية"],
+      "features": [
+        "زاوية"
+      ],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-033",
@@ -480,7 +556,9 @@
       "features": [],
       "published": true,
       "internalNotes": "مراجعة مطلوبة: يرجى تأكيد الولاية (حي الشروق)",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-034",
@@ -496,7 +574,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-035",
@@ -512,7 +592,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     },
     {
       "code": "ALF-036",
@@ -528,7 +610,9 @@
       "features": [],
       "published": true,
       "internalNotes": "",
-      "updatedAt": "2026-12-29"
+      "updatedAt": "2026-12-29",
+      "origin": "company",
+      "ownerDirect": true
     }
   ]
 }

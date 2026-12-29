@@ -2,27 +2,61 @@
   "brandName": "الآفاق العقارية",
   "brandFirst": "الآفاق",
   "brandAccent": "العقارية",
-  "tagline": "أراضٍ وعقارات مختارة للبيع في سلطنة عُمان",
-  "description": "الآفاق العقارية — عروض الأراضي والعقارات في سلطنة عمان، دليل سعر المتر المحدّث تلقائياً، وخدمة طلب الأراضي المباشرة.",
+  "tagline": "أراضٍ وعقارات مختارة للبيع في سلطنة عُمان — عروض مباشرة وعروض موثقة من المالك",
+  "description": "الآفاق العقارية — عروض الأراضي والعقارات في سلطنة عُمان، معلومات عقارية محدثة، دليل سعر المتر التلقائي، وخدمة طلب الأراضي المباشرة.",
   "currency": "ر.ع",
   "whatsapp": {
     "primary": "96898088899",
     "display": "98088899"
   },
   "phones": [
-    { "label": "الخط الرئيسي / واتساب", "display": "98088899", "tel": "+96898088899", "whatsapp": "96898088899" },
-    { "label": "خط إضافي", "display": "99882167", "tel": "+96899882167", "whatsapp": "96899882167" }
+    {
+      "label": "الخط الرئيسي / واتساب",
+      "display": "98088899",
+      "tel": "+96898088899",
+      "whatsapp": "96898088899"
+    },
+    {
+      "label": "خط إضافي",
+      "display": "99882167",
+      "tel": "+96899882167",
+      "whatsapp": "96899882167"
+    }
   ],
   "instagram": {
     "handle": "@alafaq_realest",
     "url": "https://instagram.com/alafaq_realest"
+  },
+  "social": {
+    "instagram": {
+      "enabled": true,
+      "label": "إنستغرام",
+      "handle": "@alafaq_realest",
+      "url": "https://instagram.com/alafaq_realest"
+    },
+    "twitter": {
+      "enabled": false,
+      "label": "إكس (تويتر)",
+      "handle": "",
+      "url": ""
+    },
+    "facebook": {
+      "enabled": false,
+      "label": "فيسبوك",
+      "handle": "",
+      "url": ""
+    }
   },
   "github": {
     "owner": "almaawali60-max",
     "repo": "alafaq-realestate",
     "branch": "main",
     "listingsPath": "data/listings.json",
-    "sitePath": "data/site.json"
+    "sitePath": "data/site.json",
+    "insightsPath": "data/market-insights.json",
+    "sourcingPath": "data/internal/sourcing.json",
+    "leadsPath": "data/internal/leads.json",
+    "tasksPath": "data/internal/agent-tasks.json"
   },
   "footerNote": "شركة الآفاق العقارية — سلطنة عُمان",
   "year": 2026
